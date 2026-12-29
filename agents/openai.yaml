@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文统一绘图"
+  short_description: "按论文作图规范绘制或检查曲线、波形和分组柱状图"
+  default_prompt: "用 $paper-figure-style 根据这份数据绘制中英文论文图，检查刻度、图例和导出效果。"

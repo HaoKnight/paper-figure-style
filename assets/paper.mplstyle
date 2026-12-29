@@ -1,0 +1,79 @@
+# Shared publication style. Load after SciencePlots `science` + `no-latex`.
+# Current defaults follow the 2026-12-22 论文作图规范:
+# 80 x 60 mm single column, 7.5 pt text, closed box, inward ticks,
+# black dotted major grid, and opaque black-framed legend.
+font.family: Times New Roman, SimSun, STIXGeneral
+font.size: 7.5
+axes.labelsize: 7.5
+axes.titlesize: 7.5
+axes.titleweight: normal
+xtick.labelsize: 7.5
+ytick.labelsize: 7.5
+legend.fontsize: 7.5
+legend.title_fontsize: 7.5
+mathtext.fontset: custom
+mathtext.rm: Times New Roman
+mathtext.it: Times New Roman:italic
+mathtext.bf: Times New Roman:bold
+mathtext.fallback: stix
+text.usetex: False
+axes.unicode_minus: True
+
+axes.linewidth: 0.5
+axes.spines.left: True
+axes.spines.right: True
+axes.spines.top: True
+axes.spines.bottom: True
+axes.grid: True
+axes.grid.which: major
+axes.axisbelow: True
+axes.labelpad: 3
+grid.color: black
+grid.linestyle: :
+grid.linewidth: 0.4
+
+xtick.direction: in
+ytick.direction: in
+xtick.top: True
+ytick.right: True
+# Override SciencePlots on linear axes. Log axes use their own minor locators.
+xtick.minor.visible: False
+ytick.minor.visible: False
+xtick.major.size: 3.0
+ytick.major.size: 3.0
+xtick.major.width: 0.5
+ytick.major.width: 0.5
+xtick.minor.size: 1.6
+ytick.minor.size: 1.6
+xtick.minor.width: 0.45
+ytick.minor.width: 0.45
+
+lines.linewidth: 0.8
+lines.markersize: 3.0
+lines.markeredgewidth: 0.6
+patch.linewidth: 0.5
+errorbar.capsize: 2.5
+hatch.linewidth: 0.5
+
+legend.frameon: True
+legend.fancybox: False
+legend.framealpha: 1.0
+legend.facecolor: white
+legend.edgecolor: black
+legend.handlelength: 2.2
+legend.handletextpad: 0.5
+legend.borderpad: 0.4
+legend.labelspacing: 0.25
+legend.borderaxespad: 0.4
+
+figure.facecolor: white
+axes.facecolor: white
+savefig.facecolor: white
+savefig.transparent: False
+figure.dpi: 120
+savefig.dpi: 600
+# Preserve the final physical size; SciencePlots defaults to tight cropping.
+savefig.bbox: standard
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
