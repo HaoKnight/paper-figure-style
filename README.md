@@ -1,44 +1,37 @@
-# 论文绘图操作指南
+# paper-figure-style
 
-[绘图规范](SKILL.md) · [示例预览](preview.png) · [共享样式](assets/paper.mplstyle)
+用于 Codex 的论文绘图技能，支持曲线、波形和分组柱状图。默认生成中英文两版 600 dpi PNG。
 
-在技能目录运行以下命令。使用已有的 `.venv`。换机器时按 [requirements.txt](requirements.txt) 安装依赖，确认宋体、Times New Roman 和 STIXGeneral 可用。`examples/` 下的 CSV 均为模拟数据。
+![曲线、波形和分组柱状图示例](preview.png)
 
-## 从 CSV 出图
+## 安装
 
-曲线和波形共用一个入口。以下命令用同一份波形数据生成中英文图。
+先安装 Git、Python 3.12 或 3.13，以及宋体（SimSun）和 Times New Roman。以下命令将技能安装到 [Codex 个人技能目录](https://developers.openai.com/codex/skills)。
 
-```bash
-.venv/bin/python scripts/plot_curves.py examples/demo_waveform.csv \
-  --xlabel '时间/s' --ylabel '幅值' --language zh --output 输出/波形_中文版
-
-.venv/bin/python scripts/plot_curves.py examples/demo_waveform.csv \
-  --xlabel 'Time (s)' --ylabel 'Amplitude' --language en --output 输出/波形_英文版
-```
-
-分组柱状图使用独立样本。英文版需同步翻译 CSV 中的分类标签。
+**macOS / Linux**
 
 ```bash
-.venv/bin/python scripts/plot_bars.py examples/demo_bars.csv \
-  --xlabel '条件' --ylabel '响应值' --language zh --output 输出/分组对比_中文版
+git clone https://github.com/HaoKnight/paper-figure-style.git ~/.agents/skills/paper-figure-style
+cd ~/.agents/skills/paper-figure-style
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-`--output` 填文件名主体，无需扩展名。默认单栏，双栏用 `--size double`。需要矢量图时指定 `--formats png pdf svg`。随图生成的 JSON 记录数据和样式的 SHA-256、绘图参数及依赖版本。
+**Windows PowerShell**
 
-## 自定义图形
-
-将 `scripts/` 加入 Python 模块搜索路径。下例用 [paper_style.py](scripts/paper_style.py) 创建对数横轴。
-
-```python
-from paper_style import log_ticks, paper_context, paper_figure
-
-with paper_context():
-    fig, ax = paper_figure()
-    ax.plot([0.5, 1, 2, 5, 10], [1, 2, 3, 4, 5])
-    ax.set_xscale("log")
-    log_ticks(ax, [0.5, 1, 2, 5, 10], axis="x", lim=(0.5, 10))
+```powershell
+git clone https://github.com/HaoKnight/paper-figure-style.git "$HOME\.agents\skills\paper-figure-style"
+cd "$HOME\.agents\skills\paper-figure-style"
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-- 字体、刻度、网格和线宽在 `assets/paper.mplstyle` 设置。线性轴默认关闭次刻度。单独开启时，从 `matplotlib.ticker` 导入 `AutoMinorLocator` 并调用 `ax.xaxis.set_minor_locator(AutoMinorLocator())`。
-- `GROUP_STYLES` 管理系列名、配色、线型和双语图例。画布尺寸见 `SIZES_MM`，图例位置见 `LEGEND`。同一模型的深、中、浅青绿见 `PALETTE["proposed_tones"]`。
-- 检查样式用 `.venv/bin/python scripts/check_template.py`。刷新内置示例和总览用 `.venv/bin/python scripts/demo.py`，该命令会覆盖 `demo-output/` 内的示例和 `preview.png`。
+## 使用
+
+在 Codex 中附上自己的 CSV 或[示例波形数据](examples/demo_waveform.csv)，输入以下指令。若技能列表中找不到它，重启 Codex。
+
+> 用 `$paper-figure-style` 绘制中英文波形图。横轴为时间（s），纵轴为幅值（V）。
+
+曲线和波形的 CSV 首列为 `x`，其余列为系列名。分组柱状图用 `category,group,value`，每行一个独立样本。新系列名在 [GROUP_STYLES](scripts/paper_style.py) 中登记。
+
+[示例数据](examples/) · [绘图规范](SKILL.md)
